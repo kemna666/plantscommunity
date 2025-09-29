@@ -3,16 +3,19 @@ package com.plantscommunity.plants_backend.repository;
 
 import com.plantscommunity.plants_backend.entity.Article;
 import org.springframework.data.domain.Page;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.stereotype.Repository;
-
-import java.awt.print.Pageable;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.util.Streamable;
 import java.util.List;
+import java.util.stream.Stream;
 
 //文章访问接口
 @Repository
-public interface ArticleRepository {
+public interface ArticleRepository extends JpaRepository<Article, Long> {
     //获取文章列表
     @Query("select a from Article a")
     List<Article> getArticleList();
@@ -48,8 +51,18 @@ public interface ArticleRepository {
     @Query("update Article a set a.comments = a.comments - 1 where a.id = ?1")
     void minusComments(Long id);
     // 分页查询所有文章，按发布时间倒序
-    Page<Article> findAll(Pageable pageable);
-
+    @Query("select a from Article a")
+    Page<Article> findAllByOrderByCreateTimeDesc(Pageable pageable);
     // 分页查询用户的文章，按发布时间倒序
-    Page<Article> findByAuthorId(Long authorId, Pageable pageable);
+    @Query("select a from Article a where a.authorId = ?1")
+    Page<Article> findByAuthorIdOrderByCreateTimeDesc(Long authorId, Pageable pageable);
+    List<Article> findByAuthorId(Long authorId);
+    //删除
+    @Modifying
+    @Query("delete from Article a where a.id = ?1 AND a.id=?2")
+    void deleteById(Long id, Long authorId);
+    //数文章数
+    @Query("select count(a) from Article a")
+    long count();
+    //保存文章
 }

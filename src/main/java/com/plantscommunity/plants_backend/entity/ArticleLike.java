@@ -14,16 +14,16 @@ public class ArticleLike {
     private long userId;
     @Column(name = "article_id",nullable = false)
     private long articleId;
-    @Column(name = "like_date",nullable = false)
-    private LocalDateTime likeDate;
+    @Column(name = "liked_time",nullable = false)
+    private LocalDateTime createdAt;
     //
     public ArticleLike(){
-        this.likeDate = LocalDateTime.now();
+        this.createdAt = LocalDateTime.now();
     }
     public ArticleLike(long userId, long articleId){
         this.userId = userId;
         this.articleId = articleId;
-        this.likeDate = LocalDateTime.now();
+        this.createdAt = LocalDateTime.now();
     }
     //get和set方法，实用性存疑
     public Long getId() {
@@ -45,10 +45,10 @@ public class ArticleLike {
         this.articleId = articleId;
     }
     public LocalDateTime getLikeDate() {
-        return likeDate;
+        return createdAt;
     }
     public void setLikeDate(LocalDateTime likeDate) {
-        this.likeDate = likeDate;
+        this.createdAt = likeDate;
     }
 
 }

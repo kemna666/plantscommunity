@@ -1,12 +1,16 @@
 package com.plantscommunity.plants_backend.entity;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
-import org.gradle.internal.impldep.com.fasterxml.jackson.annotation.JsonFormat;
-import org.gradle.internal.impldep.com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import org.gradle.internal.impldep.com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.PreUpdate;
 
 import java.time.LocalDateTime;
 
@@ -18,6 +22,7 @@ public class User {
     public enum Gender {MAN,WOMAN,HIDDEN}
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @Column(name = "user_name")
     private String username;
@@ -50,10 +55,28 @@ public class User {
     @Column(name = "role")
     private String role = "user";
     @Column(name = "gender")
-    private Gender gender = Gender.HIDDEN;
+    private String gender = "hidden";
 
+    // 构造函数
+    public User() {
+    }
 
+    public User(String phone, String username, String password) {
+        this.phone = phone;
+        this.username = username;
+        this.password = password;
+    }
 
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
 
     //getter and setter
     public void setId(Long id) {
@@ -111,10 +134,10 @@ public class User {
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }
-    public void setGender(Gender gender) {
+    public void setGender(String gender) {
         this.gender = gender;
     }
-    public Gender getGender() {
+    public String getGender() {
         return gender;
     }
     public void setUpdatedAt(LocalDateTime updatedAt) {
@@ -122,6 +145,14 @@ public class User {
     }
     public LocalDateTime getUpdatedAt() {
         return updatedAt;
+    }
+    
+    public void setEmail(String email) {
+        this.email = email;
+    }
+    
+    public String getEmail() {
+        return email;
     }
 
 }

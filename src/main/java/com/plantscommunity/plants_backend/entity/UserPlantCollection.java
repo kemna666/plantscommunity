@@ -1,10 +1,11 @@
 package com.plantscommunity.plants_backend.entity;
 
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
 import jakarta.persistence.*;
-import org.gradle.internal.impldep.com.fasterxml.jackson.annotation.JsonFormat;
-import org.gradle.internal.impldep.com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import org.gradle.internal.impldep.com.fasterxml.jackson.datatype.jsr310.ser.LocalDateTimeSerializer;
+
 
 import java.time.LocalDateTime;
 

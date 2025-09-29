@@ -22,7 +22,7 @@ public class UserFollow {
     @Column(name = "following_id")
     private Long followingId; // 被关注者
 
-    @Column(name = "created_at")
+    @Column(name = "followed_time")
     private LocalDateTime createdAt;
 
 

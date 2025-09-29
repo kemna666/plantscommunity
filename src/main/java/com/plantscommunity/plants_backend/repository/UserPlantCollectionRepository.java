@@ -11,17 +11,19 @@ import java.util.Optional;
 
 public interface UserPlantCollectionRepository extends JpaRepository<UserPlantCollection, Long> {
     //已知ID查看其拥有的所有植物
-    List<UserPlantCollection> findAll(Long userId);
+    List<UserPlantCollection> findAllByUserId(Long userId);
 
     //查看某用户是否已经收藏某植物
-    Optional<UserPlantCollection> findByUserAndPlant(User user, String plant);
+    Optional<UserPlantCollection> findByUserIdAndPlantId(Long userId, String plantId);
 
     //删除某用户对某植物的收藏
     @Modifying
     @Query("DELETE FROM UserPlantCollection u WHERE u.userId = ?1 AND u.plantId = ?2")
-    void deleteByUserAndPlant(Long userId, String plant);
-
+    void deleteByUserAndPlant(Long userId, String plantId);
     //获取用户收藏了多少植物
     @Query("SELECT COUNT(u) FROM UserPlantCollection u WHERE u.userId = ?1")
-    Integer countByUserId(Long userId);
+    int countByUserId(Long userId);
+    //获取某用户收藏的植物ID列表
+    @Query("SELECT u.plantId FROM UserPlantCollection u WHERE u.userId = ?1")
+    List<String> findPlantByUserId(Long userId);
 }
